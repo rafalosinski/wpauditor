@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+ui/node_modules/
+
+# Compiled output (run `npm run build` after clone)
+dist/
+
+# Vite production build
+ui/dist/
+
+# Vite / esbuild — ephemeral copies of vite.config.ts (safe to delete; do not commit)
+ui/vite.config.ts.timestamp-*.mjs
+
+# Environment & local overrides (never commit real API keys)
+.env
+.env.*
+!.env.example
+audit.config.local.json
+*.local.json
+*.local.yaml
+*.local.yml
+
+# Audit output — never commit (PDF/HTML/JSON/ZIP, Lighthouse dumps, screenshots)
+reports/
+reports copy/
+
+# Logs & temp
+*.log
+npm-debug.log*
+tmp/
+temp/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# TypeScript incremental cache (if emitted at repo root)
+*.tsbuildinfo
+
+# Optional: job ZIPs from server UI
+*.zip

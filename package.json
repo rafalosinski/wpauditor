@@ -1,0 +1,57 @@
+{
+  "name": "wp-auditor",
+  "version": "1.0.0",
+  "author": "Rafał Osiński",
+  "license": "MIT",
+  "homepage": "https://github.com/rafalosinski/wpauditor",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rafalosinski/wpauditor.git"
+  },
+  "description": "WordPress site audit tool — performance, security, accessibility, SEO",
+  "type": "module",
+  "main": "dist/cli.js",
+  "bin": {
+    "wp-auditor": "./dist/cli.js"
+  },
+  "scripts": {
+    "build":      "tsc",
+    "dev":        "npx tsx src/cli.ts",
+    "audit":      "npx tsx src/cli.ts",
+    "lint":       "eslint src --ext .ts",
+    "server":     "npx tsx src/server.ts",
+    "server:dev": "npx tsx watch src/server.ts",
+    "build:ui":   "cd ui && npm install && npm run build",
+    "dev:ui":     "cd ui && npm run dev"
+  },
+  "dependencies": {
+    "@types/archiver": "^7.0.0",
+    "tsx": "^4.16.2",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "archiver": "^8.0.0",
+    "axios": "^1.7.2",
+    "chalk": "^5.3.0",
+    "commander": "^12.1.0",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "handlebars": "^4.7.8",
+    "js-yaml": "^4.1.0",
+    "lighthouse": "^12.2.1",
+    "node-cache": "^5.1.2",
+    "ora": "^8.0.1",
+    "p-limit": "^5.0.0",
+    "puppeteer": "^22.12.1",
+    "winston": "^3.13.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/handlebars": "^4.1.0",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^20.14.9",
+    "typescript": "^5.5.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,136 @@
+# WP Auditor — audit configuration
+# Usage: wp-auditor audit --url https://example.com --config audit.config.yaml
+#
+# Schema: src/types/index.ts (AuditConfig). Unknown top-level keys are ignored.
+# Output formats MUST live under report.format (not a separate "output" block).
+
+# ── Client / site (shown on PDF & HTML cover) ───────────────────────────────
+clientName: "Client Name"
+siteName:   "example.com"
+# preparedFor: "Recipient name"   # optional alias for clientName (report line)
+# siteLabel:   "Public site name" # optional alias for siteName
+
+# ── URL(s) ───────────────────────────────────────────────────────────────────
+# Single URL:
+# url: https://example.com
+#
+# Or multiple:
+# urls:
+#   - https://example.com
+#   - https://example.com/blog
+
+# ── Concurrency ─────────────────────────────────────────────────────────────
+# How many URLs to audit in parallel (default in code: 1)
+concurrency: 1
+
+# ── Category toggles (collectors / Lighthouse scope) ─────────────────────────
+categories:
+  performance:   true
+  security:      true
+  accessibility: true
+  seo:           true
+  pwa:           false
+  wordpress:     true
+
+# ── Score thresholds (issues generated when metrics fall below) ───────────────
+thresholds:
+  performanceScore:    90
+  accessibilityScore:  85
+  seoScore:            80
+  lcp:                 2500   # ms — Largest Contentful Paint
+  fcp:                 1800   # ms — First Contentful Paint
+  tbt:                 200    # ms — Total Blocking Time
+  cls:                 0.1    # Cumulative Layout Shift
+  ttfb:                800    # ms — Time to First Byte
+
+# ── Lighthouse ──────────────────────────────────────────────────────────────
+lighthouse:
+  mobile:        true
+  desktop:       true
+  saveRawJson:   false
+  onlyCategories:
+    - performance
+    - accessibility
+    - best-practices
+    - seo
+    - pwa
+  throttling: mobile      # mobile | desktop | none
+  runs:       1           # average over N runs (1 = no averaging)
+
+# ── HTTP (security + DOM collectors) ────────────────────────────────────────
+http:
+  enabled:   true
+  timeoutMs: 15000
+
+# ── PageSpeed Insights / CrUX (requires Google API key) ─────────────────────
+psi:
+  enabled: false
+  # apiKey:  "AIzaSy..."   # or set env / psiApiKey at top level (legacy)
+  # mobile:  true
+  # desktop: true
+
+# Legacy top-level key (still supported):
+# psiApiKey: "AIzaSy..."
+
+# ── SSL / DNS / DOM ───────────────────────────────────────────────────────────
+ssl:
+  enabled: true
+
+dns:
+  enabled: true
+
+pageAnalytics:
+  enabled: true
+
+# ── WPScan (optional; needs apiToken) ───────────────────────────────────────
+wpscan:
+  enabled: false
+  # apiToken: "..."
+
+# ── Static PHP analysis (optional; needs repo access) ─────────────────────────
+staticAnalysis:
+  enabled: false
+  # summary:   "Manual findings…"
+  # scopeNote: "Theme + 3 plugins reviewed"
+
+# ── Report output (paths, locale, formats) ────────────────────────────────────
+report:
+  outputDir:          "./reports"
+  locale:             pl          # pl | en
+  format:             # default in code if omitted: [pdf, json]
+    - pdf
+    - html
+    - json
+  includeScreenshots: true
+  includePricing:     true
+
+# CLI can override formats: --format pdf,json,html
+
+# ── AI narrative (optional) ───────────────────────────────────────────────────
+# provider: claude | anthropic | deepseek
+# Prefer env: ANTHROPIC_API_KEY or DEEPSEEK_API_KEY instead of storing keys in files.
+narrative:
+  enabled:      false
+  provider:     claude
+  # apiKey:       "sk-ant-REPLACE_ME"
+  model:        "claude-haiku-4-5-20251001"
+  temperature:  0.3
+  maxTokens:     2048
+  emitMarkdown:  true
+  emitHtml:      true
+  emitPdf:       false
+
+# ── Branding (optional; all keys optional) ───────────────────────────────────
+# branding:
+#   accentColor:     "#2563eb"
+#   coverFrom:       "#0a0a1a"
+#   coverTo:         "#1a2a5e"
+#   coverTextColor:  "#ffffff"
+#   coverMutedColor: "#9ca3af"
+#   tableHeadBg:     "#1e293b"
+#   tableHeadText:   "#ffffff"
+#   logoUrl:         "data:image/png;base64,..."   # or https://…/logo.png
+#   auditorLabel:    "Your agency — confidential"
+
+# CLI narrative override:
+#   wp-auditor audit --url https://example.com --narrative deepseek --ai-key sk-...

@@ -1,0 +1,94 @@
+{
+  "_readme": "WP Auditor — example configuration. Copy to audit.config.json, replace placeholders, merge with CLI defaults. Optional keys omitted here still use values from src/types/index.ts (DEFAULT_CONFIG). UI: load via JSON import if supported.",
+
+  "clientName": "Acme Corp",
+  "siteName":   "acme.example",
+
+  "urls": [
+    "https://acme.example",
+    "https://acme.example/blog"
+  ],
+
+  "concurrency": 2,
+
+  "report": {
+    "locale":             "pl",
+    "format":             ["pdf", "html", "json"],
+    "outputDir":          "./reports",
+    "includeScreenshots": true,
+    "includePricing":     true
+  },
+
+  "categories": {
+    "performance":   true,
+    "security":      true,
+    "accessibility": true,
+    "seo":           true,
+    "pwa":           false,
+    "wordpress":     true
+  },
+
+  "thresholds": {
+    "performanceScore":   90,
+    "accessibilityScore": 85,
+    "seoScore":           80,
+    "lcp":  2500,
+    "fcp":  1800,
+    "tbt":  200,
+    "cls":  0.1,
+    "ttfb": 800
+  },
+
+  "lighthouse": {
+    "onlyCategories": ["performance", "accessibility", "best-practices", "seo", "pwa"],
+    "throttling":     "mobile",
+    "runs":           1,
+    "mobile":         true,
+    "desktop":        true,
+    "saveRawJson":    false
+  },
+
+  "http":          { "enabled": true,  "timeoutMs": 15000 },
+  "ssl":           { "enabled": true },
+  "dns":           { "enabled": true },
+  "pageAnalytics": { "enabled": true },
+
+  "psi": {
+    "enabled": true,
+    "apiKey":  "AIzaSy_REPLACE_WITH_GOOGLE_API_KEY",
+    "mobile":  true,
+    "desktop": true
+  },
+
+  "wpscan": {
+    "enabled":  false,
+    "apiToken": "REPLACE_WITH_WPSCAN_API_TOKEN"
+  },
+
+  "staticAnalysis": {
+    "enabled": false
+  },
+
+  "narrative": {
+    "enabled":      false,
+    "provider":     "claude",
+    "apiKey":       "sk-ant-REPLACE_WITH_ANTHROPIC_KEY",
+    "model":        "claude-haiku-4-5-20251001",
+    "temperature":  0.3,
+    "maxTokens":    2048,
+    "emitMarkdown": true,
+    "emitHtml":     true,
+    "emitPdf":      false
+  },
+
+  "branding": {
+    "accentColor":     "#3182ce",
+    "coverFrom":       "#0f172a",
+    "coverTo":         "#1e3a5f",
+    "coverTextColor":  "#ffffff",
+    "coverMutedColor": "#a0aec0",
+    "tableHeadBg":     "#2d3748",
+    "tableHeadText":   "#ffffff",
+    "auditorLabel":    "WP Auditor — Acme (confidential)"
+  }
+}
